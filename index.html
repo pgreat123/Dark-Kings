@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK KINGS — The Cursed Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0a0208;
+    --abyss: #110818;
+    --shadow: #1a0f22;
+    --dusk: #2d1a3e;
+    --mist: #3d2555;
+    --glow: #c84fff;
+    --glow-dim: #7b2fa8;
+    --glow-faint: #3d1460;
+    --bone: #8a7a96;
+    --ash: #5a4d66;
+    --silver: #c8b8d8;
+    --gold: #d4a843;
+    --blood: #8b1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--silver);
+    font-family: 'Cinzel', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Atmospheric background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 40% at 50% 60%, #1f0835 0%, transparent 70%),
+      radial-gradient(ellipse 30% 20% at 30% 80%, #0d0520 0%, transparent 60%),
+      radial-gradient(ellipse 20% 30% at 80% 20%, #160828 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--glow);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--glow);
+    animation: float-up linear infinite;
+    opacity: 0;
+  }
+  @keyframes float-up {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 48px 20px 32px;
+    border-bottom: 1px solid var(--glow-faint);
+  }
+
+  .crown-divider {
+    font-size: 28px;
+    letter-spacing: 20px;
+    color: var(--glow-dim);
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px var(--glow);
+  }
+
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(28px, 6vw, 64px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 
+      0 0 20px var(--glow),
+      0 0 60px var(--glow-dim),
+      0 0 100px var(--glow-faint);
+    letter-spacing: 8px;
+    line-height: 1.1;
+    animation: pulse-title 4s ease-in-out infinite;
+  }
+  @keyframes pulse-title {
+    0%, 100% { text-shadow: 0 0 20px var(--glow), 0 0 60px var(--glow-dim), 0 0 100px var(--glow-faint); }
+    50% { text-shadow: 0 0 30px var(--glow), 0 0 80px var(--glow-dim), 0 0 140px var(--glow-faint); }
+  }
+
+  header p.tagline {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 5px;
+    color: var(--bone);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 16px 20px;
+    background: rgba(13,5,24,0.8);
+    border-bottom: 1px solid var(--glow-faint);
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--glow);
+    text-shadow: 0 0 12px var(--glow);
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--ash);
+    text-transform: uppercase;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main {
+    position: relative;
+    z-index: 5;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+  }
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--glow-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before, .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--glow-faint));
+  }
+  .section-title::after {
+    background: linear-gradient(to left, transparent, var(--glow-faint));
+  }
+
+  /* ===== NFT GRID ===== */
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .nft-card {
+    background: var(--abyss);
+    border: 1px solid var(--glow-faint);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .nft-card:hover {
+    border-color: var(--glow-dim);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(200,79,255,0.25), 0 0 0 1px var(--glow-dim);
+  }
+  .nft-card.selected {
+    border-color: var(--glow);
+    box-shadow: 0 0 30px rgba(200,79,255,0.4), 0 0 0 2px var(--glow);
+  }
+  .nft-card.locked {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+    cursor: not-allowed;
+  }
+
+  .nft-art {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    background: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .nft-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--abyss) 100%);
+  }
+
+  /* Rarity glow on art */
+  .nft-card.legendary .nft-art { background: radial-gradient(circle at 50% 60%, #2a1040 0%, var(--shadow) 70%); }
+  .nft-card.epic .nft-art { background: radial-gradient(circle at 50% 60%, #1a1530 0%, var(--shadow) 70%); }
+  .nft-card.rare .nft-art { background: radial-gradient(circle at 50% 60%, #0a1525 0%, var(--shadow) 70%); }
+
+  .nft-info {
+    padding: 10px 12px 12px;
+  }
+  .nft-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--silver);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nft-rarity {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .rarity-legendary { color: #d4a843; }
+  .rarity-epic { color: #c84fff; }
+  .rarity-rare { color: #4fa8ff; }
+  .rarity-common { color: var(--bone); }
+
+  .nft-power {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .power-val {
+    font-size: 13px;
+    color: var(--glow);
+    font-family: 'Cinzel Decorative', serif;
+  }
+  .lock-icon { font-size: 11px; color: var(--ash); }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+  /* Selected card panel */
+  .detail-panel {
+    background: var(--abyss);
+    border: 1px solid var(--glow-faint);
+    border-radius: 12px;
+    padding: 24px;
+    min-height: 200px;
+  }
+
+  .detail-art {
+    width: 100%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 55%, #2a1040 0%, #0d0520 60%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    margin-bottom: 20px;
+    border: 1px solid var(--glow-faint);
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(200,79,255,0.15) 0%, transparent 60%);
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .detail-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 4px;
+    text-shadow: 0 0 20px var(--glow-dim);
+  }
+  .detail-rarity {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .attrs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .attr {
+    background: rgba(13,5,24,0.6);
+    border: 1px solid var(--glow-faint);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .attr-name {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .attr-val {
+    font-size: 14px;
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+  }
+
+  /* Stat bars */
+  .stat-bars { margin-bottom: 20px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--bone);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 4px;
+    background: var(--shadow);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--glow-dim), var(--glow));
+    box-shadow: 0 0 8px var(--glow-dim);
+    transition: width 0.6s ease;
+  }
+
+  /* Ability */
+  .ability-box {
+    background: rgba(200,79,255,0.06);
+    border: 1px solid var(--glow-faint);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .ability-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--glow);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .ability-desc {
+    font-size: 11px;
+    color: var(--bone);
+    line-height: 1.5;
+    font-family: 'Cinzel', serif;
+  }
+
+  /* ===== BATTLE PANEL ===== */
+  .battle-panel {
+    background: var(--abyss);
+    border: 1px solid var(--glow-faint);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .battle-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid var(--glow-dim);
+    border-radius: 6px;
+    color: var(--glow);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--glow-dim);
+    position: relative;
+    overflow: hidden;
+  }
+  .battle-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,79,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .battle-btn:hover {
+    background: rgba(200,79,255,0.1);
+    border-color: var(--glow);
+    box-shadow: 0 0 20px rgba(200,79,255,0.3);
+  }
+  .battle-btn:hover::before { opacity: 1; }
+  .battle-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .battle-btn.secondary {
+    border-color: var(--ash);
+    color: var(--bone);
+    text-shadow: none;
+  }
+  .battle-btn.secondary:hover {
+    border-color: var(--bone);
+    background: rgba(138,122,150,0.1);
+    box-shadow: none;
+  }
+
+  /* ===== BATTLE RESULT ===== */
+  .battle-result {
+    display: none;
+    background: var(--shadow);
+    border: 1px solid var(--glow-faint);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 14px;
+    text-align: center;
+    animation: reveal 0.4s ease;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .battle-result.show { display: block; }
+  .result-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .result-win .result-title { color: var(--glow); text-shadow: 0 0 20px var(--glow); }
+  .result-lose .result-title { color: var(--blood); }
+  .result-text {
+    font-size: 11px;
+    color: var(--bone);
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+  .result-reward {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* ===== LORE LOG ===== */
+  .lore-log {
+    background: var(--abyss);
+    border: 1px solid var(--glow-faint);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .log-entries {
+    max-height: 140px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glow-faint) transparent;
+  }
+  .log-entry {
+    font-size: 10px;
+    color: var(--bone);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+  .log-entry:last-child { border-bottom: none; }
+  .log-ts { color: var(--ash); margin-right: 8px; font-size: 9px; }
+  .log-highlight { color: var(--glow); }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 20px;
+    background: var(--abyss);
+    border: 1px solid var(--glow-faint);
+    border-radius: 6px;
+    padding: 3px;
+  }
+  .tab {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: var(--ash);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--glow-faint);
+    color: var(--glow);
+    text-shadow: 0 0 8px var(--glow);
+  }
+
+  .no-selection {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ash);
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 2;
+  }
+  .no-selection .icon { font-size: 40px; opacity: 0.4; margin-bottom: 12px; }
+
+  /* ===== SKULL ACCENT ===== */
+  .sigil { color: var(--glow-dim); font-size: 16px; }
+
+  /* Scan line effect */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<header>
+  <div class="crown-divider">⚜ ☽ ⚜</div>
+  <h1>DARK KINGS</h1>
+  <p class="tagline">The Cursed Collection · Reign in Eternal Shadow</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-val" id="stat-collected">0 / 12</div>
+    <div class="stat-label">Collected</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-souls">⬡ 0</div>
+    <div class="stat-label">Soul Essence</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-wins">0</div>
+    <div class="stat-label">Victories</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-rank">—</div>
+    <div class="stat-label">Rank</div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- Collection -->
+  <div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('collection', this)">Collection</button>
+      <button class="tab" onclick="switchTab('market', this)">Dark Market</button>
+      <button class="tab" onclick="switchTab('lore', this)">Lore</button>
+    </div>
+
+    <div id="tab-collection">
+      <div class="section-title">YOUR DOMAIN</div>
+      <div class="collection-grid" id="nft-grid"></div>
+    </div>
+
+    <div id="tab-market" style="display:none">
+      <div class="section-title">SOULS FOR TRADE</div>
+      <div class="collection-grid" id="market-grid"></div>
+    </div>
+
+    <div id="tab-lore" style="display:none">
+      <div class="section-title">CHRONICLES OF DARKNESS</div>
+      <div style="color:var(--bone);font-size:12px;line-height:1.9;letter-spacing:1px">
+        <p style="margin-bottom:16px">In the Age before Light, twelve monarchs rose from the Void — each a fragment of the First Dark, each crowned with thorns woven from dead stars.</p>
+        <p style="margin-bottom:16px">They are the <span style="color:var(--glow)">Dark Kings</span>: cursed to hunger, forbidden to die. Their skeletal wings carry them between realms, harvesting the souls of those foolish enough to gaze into their violet eyes.</p>
+        <p style="margin-bottom:16px">Only a true Collector may bind them. Only a Collector with enough <span style="color:var(--gold)">Soul Essence</span> may challenge the Void King himself.</p>
+        <p style="color:var(--ash);font-size:10px;letter-spacing:2px">SELECT A KING — CHOOSE YOUR CHAMPION — CONQUER THE ABYSS.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Detail Panel -->
+    <div class="detail-panel" id="detail-panel">
+      <div class="no-selection" id="no-selection">
+        <div class="icon">👁</div>
+        <div>SELECT A KING<br>TO INSPECT ITS POWER</div>
+      </div>
+      <div id="king-detail" style="display:none">
+        <div class="detail-art" id="detail-art"></div>
+        <div class="detail-name" id="detail-name"></div>
+        <div class="detail-rarity" id="detail-rarity"></div>
+        <div class="attrs" id="detail-attrs"></div>
+        <div class="stat-bars" id="detail-bars"></div>
+        <div class="ability-box">
+          <div class="ability-name" id="ability-name"></div>
+          <div class="ability-desc" id="ability-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Battle Panel -->
+    <div class="battle-panel">
+      <div class="section-title">DOMINION</div>
+      <button class="battle-btn" id="btn-raid" onclick="doRaid()" disabled>⚔ RAID THE VOID</button>
+      <button class="battle-btn secondary" id="btn-ritual" onclick="doRitual()" disabled>☽ SOUL RITUAL</button>
+
+      <div class="battle-result" id="battle-result">
+        <div class="result-title" id="result-title"></div>
+        <div class="result-text" id="result-text"></div>
+        <div class="result-reward" id="result-reward"></div>
+      </div>
+    </div>
+
+    <!-- Lore Log -->
+    <div class="lore-log">
+      <div class="section-title">CHRONICLE</div>
+      <div class="log-entries" id="log-entries">
+        <div class="log-entry"><span class="log-ts">00:00</span>The Dark Kings await their collector…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const KINGS = [
+  {
+    id: 1, emoji: '👑', name: 'Vorn the Ashwalker',
+    rarity: 'legendary', power: 98,
+    attrs: { Origin: 'Void Rift', Alignment: 'Chaos', Age: 'Eternal', Kills: '∞' },
+    stats: { Darkness: 95, Souls: 88, Terror: 92, Dominion: 97 },
+    ability: { name: 'CROWN OF DESPAIR', desc: 'All enemies lose 40% of their will upon sight of the Ashwalker\'s crown.' },
+    price: null, owned: true, selected: false
+  },
+  {
+    id: 2, emoji: '🦇', name: 'Serath the Winged',
+    rarity: 'epic', power: 82,
+    attrs: { Origin: 'Bone Spire', Alignment: 'Neutral', Age: '3,400 yrs', Kills: '12,448' },
+    stats: { Darkness: 78, Souls: 85, Terror: 80, Dominion: 75 },
+    ability: { name: 'SKELETAL GALE', desc: 'Summons a storm of bone fragments that pierce through all defenses.' },
+    price: null, owned: true, selected: false
+  },
+  {
+    id: 3, emoji: '💀', name: 'Malgra the Hollowed',
+    rarity: 'rare', power: 67,
+    attrs: { Origin: 'Death March', Alignment: 'Evil', Age: '1,200 yrs', Kills: '4,201' },
+    stats: { Darkness: 65, Souls: 70, Terror: 60, Dominion: 58 },
+    ability: { name: 'HOLLOW SHRIEK', desc: 'A scream that tears the spirit from the body, leaving only an empty shell.' },
+    price: null, owned: true, selected: false
+  },
+  {
+    id: 4, emoji: '🌑', name: 'Thurn Moonblight',
+    rarity: 'epic', power: 79,
+    attrs: { Origin: 'Eclipse Gate', Alignment: 'Chaos', Age: '2,700 yrs', Kills: '8,990' },
+    stats: { Darkness: 82, Souls: 75, Terror: 77, Dominion: 80 },
+    ability: { name: 'ECLIPSE VEIL', desc: 'Blots out all light in a 3-mile radius, empowering all Dark Kings.' },
+    price: null, owned: false, selected: false
+  },
+  {
+    id: 5, emoji: '🔮', name: 'Nyx the Dreadeye',
+    rarity: 'rare', power: 61,
+    attrs: { Origin: 'Nightmare Realm', Alignment: 'Neutral', Age: '900 yrs', Kills: '3,114' },
+    stats: { Darkness: 60, Souls: 65, Terror: 72, Dominion: 50 },
+    ability: { name: 'VOID GAZE', desc: 'Paralyzes the target with an unblinking stare that shows them their own death.' },
+    price: null, owned: false, selected: false
+  },
+  {
+    id: 6, emoji: '🕷️', name: 'Crael the Webspinner',
+    rarity: 'common', power: 45,
+    attrs: { Origin: 'Abyss Nest', Alignment: 'Evil', Age: '600 yrs', Kills: '1,887' },
+    stats: { Darkness: 42, Souls: 48, Terror: 50, Dominion: 38 },
+    ability: { name: 'DARK WEAVE', desc: 'Binds enemies in shadow-thread, draining their essence over time.' },
+    price: null, owned: false, selected: false
+  },
+  {
+    id: 7, emoji: '⚰️', name: 'Drak the Undying',
+    rarity: 'epic', power: 85,
+    attrs: { Origin: 'Tomb Eternal', Alignment: 'Chaos', Age: 'Ageless', Kills: '15,002' },
+    stats: { Darkness: 88, Souls: 80, Terror: 84, Dominion: 82 },
+    ability: { name: 'RESURRECTION CURSE', desc: 'Cannot be permanently destroyed. Returns from death with 50% power.' },
+    price: 240, owned: false, selected: false
+  },
+  {
+    id: 8, emoji: '🌙', name: 'Lysra the Pale',
+    rarity: 'rare', power: 59,
+    attrs: { Origin: 'Silver Void', Alignment: 'Neutral', Age: '1,100 yrs', Kills: '2,670' },
+    stats: { Darkness: 55, Souls: 62, Terror: 58, Dominion: 54 },
+    ability: { name: 'MOONLESS SHROUD', desc: 'Wraps the battlefield in a cold mist that halves enemy attack speed.' },
+    price: 80, owned: false, selected: false
+  },
+  {
+    id: 9, emoji: '🗡️', name: 'Vex the Flayer',
+    rarity: 'common', power: 40,
+    attrs: { Origin: 'Plague Fields', Alignment: 'Evil', Age: '450 yrs', Kills: '990' },
+    stats: { Darkness: 38, Souls: 42, Terror: 44, Dominion: 35 },
+    ability: { name: 'SKIN HARVEST', desc: 'Strips the armor of any enemy, physical or magical, on first strike.' },
+    price: 40, owned: false, selected: false
+  },
+  {
+    id: 10, emoji: '🔥', name: 'Ignar the Blackflame',
+    rarity: 'legendary', power: 94,
+    attrs: { Origin: 'Infernal Pit', Alignment: 'Chaos', Age: 'Ancient', Kills: '∞' },
+    stats: { Darkness: 90, Souls: 92, Terror: 95, Dominion: 88 },
+    ability: { name: 'SOUL IMMOLATION', desc: 'Burns the soul directly, bypassing all physical defenses entirely.' },
+    price: 500, owned: false, selected: false
+  },
+  {
+    id: 11, emoji: '🌪️', name: 'Zoral the Unmade',
+    rarity: 'rare', power: 63,
+    attrs: { Origin: 'Chaos Shore', Alignment: 'Chaos', Age: '1,500 yrs', Kills: '3,800' },
+    stats: { Darkness: 64, Souls: 60, Terror: 66, Dominion: 61 },
+    ability: { name: 'UNRAVELING', desc: 'Deconstructs the physical form of one enemy at the start of battle.' },
+    price: 95, owned: false, selected: false
+  },
+  {
+    id: 12, emoji: '👁️', name: 'The Void King',
+    rarity: 'legendary', power: 100,
+    attrs: { Origin: 'The First Dark', Alignment: 'Void', Age: 'Before Time', Kills: 'All' },
+    stats: { Darkness: 100, Souls: 100, Terror: 100, Dominion: 100 },
+    ability: { name: 'ABSOLUTE DOMINION', desc: 'The Void King cannot be defeated by any who do not hold all twelve Dark Kings.' },
+    price: null, owned: false, selected: false, locked: true
+  }
+];
+
+let souls = 0;
+let wins = 0;
+let selectedKing = null;
+let logCount = 0;
+
+const ranks = [
+  { min: 0, label: '— Novice' },
+  { min: 1, label: '⚔ Initiate' },
+  { min: 3, label: '☽ Shadow Acolyte' },
+  { min: 5, label: '💀 Bone Warden' },
+  { min: 8, label: '🌑 Dusk Champion' },
+  { min: 12, label: '👑 Dark King' }
+];
+
+// ===== PARTICLES =====
+function spawnParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    container.appendChild(p);
+  }
+}
+
+// ===== RENDER GRID =====
+function renderGrid(containerId, kings) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = '';
+  kings.forEach(k => {
+    const card = document.createElement('div');
+    card.className = `nft-card ${k.rarity} ${k.selected ? 'selected' : ''} ${k.locked ? 'locked' : ''}`;
+    card.onclick = () => !k.locked && selectKing(k.id);
+    card.innerHTML = `
+      <div class="nft-art">${k.emoji}</div>
+      <div class="nft-info">
+        <div class="nft-name">${k.name}</div>
+        <div class="nft-rarity rarity-${k.rarity}">${k.rarity.toUpperCase()}</div>
+        <div class="nft-power">
+          <span class="power-val">${k.locked ? '???' : k.power}</span>
+          <span class="lock-icon">${k.locked ? '🔒' : k.owned ? '✦' : `⬡${k.price}`}</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderMarket() {
+  renderGrid('market-grid', KINGS.filter(k => !k.owned && !k.locked && k.price));
+}
+
+// ===== SELECT KING =====
+function selectKing(id) {
+  KINGS.forEach(k => k.selected = false);
+  const k = KINGS.find(k => k.id === id);
+  k.selected = true;
+  selectedKing = k;
+
+  renderGrid('nft-grid', KINGS);
+  renderMarket();
+
+  document.getElementById('no-selection').style.display = 'none';
+  document.getElementById('king-detail').style.display = 'block';
+  document.getElementById('detail-art').textContent = k.emoji;
+  document.getElementById('detail-name').textContent = k.name;
+
+  const rarityEl = document.getElementById('detail-rarity');
+  rarityEl.textContent = k.rarity.toUpperCase();
+  rarityEl.className = `detail-rarity rarity-${k.rarity}`;
+
+  // Attrs
+  const attrsEl = document.getElementById('detail-attrs');
+  attrsEl.innerHTML = Object.entries(k.attrs).map(([key, val]) => `
+    <div class="attr">
+      <div class="attr-name">${key}</div>
+      <div class="attr-val">${val}</div>
+    </div>
+  `).join('');
+
+  // Bars
+  const barsEl = document.getElementById('detail-bars');
+  barsEl.innerHTML = Object.entries(k.stats).map(([stat, val]) => `
+    <div class="bar-row">
+      <div class="bar-label"><span>${stat}</span><span>${val}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('ability-name').textContent = k.ability.name;
+  document.getElementById('ability-desc').textContent = k.ability.desc;
+
+  // Enable buttons
+  document.getElementById('btn-raid').disabled = !k.owned;
+  document.getElementById('btn-ritual').disabled = !k.owned || souls < 50;
+
+  document.getElementById('battle-result').classList.remove('show');
+}
+
+// ===== BATTLE =====
+const VOID_ENEMIES = [
+  { name: 'Shade Wraith', power: 45, lore: 'A formless servant of the abyss.' },
+  { name: 'Bone Colossus', power: 65, lore: 'An ancient titan of animated remains.' },
+  { name: 'Soul Leech', power: 35, lore: 'Feeds on the essence of the living.' },
+  { name: 'Nightmare Herald', power: 75, lore: 'Heralds the coming of the Void King.' },
+  { name: 'Cursed Paladin', power: 55, lore: 'Once holy, now sworn to darkness.' },
+];
+
+function doRaid() {
+  if (!selectedKing || !selectedKing.owned) return;
+  const enemy = VOID_ENEMIES[Math.floor(Math.random() * VOID_ENEMIES.length)];
+  const roll = Math.random() * 30;
+  const playerPow = selectedKing.power + roll;
+  const win = playerPow > enemy.power;
+
+  const resultEl = document.getElementById('battle-result');
+  const titleEl = document.getElementById('result-title');
+  const textEl = document.getElementById('result-text');
+  const rewardEl = document.getElementById('result-reward');
+
+  resultEl.className = 'battle-result show ' + (win ? 'result-win' : 'result-lose');
+  titleEl.textContent = win ? 'VICTORY' : 'DEFEATED';
+
+  const soulGain = win ? Math.floor(Math.random() * 40 + 20) : Math.floor(Math.random() * 5);
+
+  if (win) {
+    wins++;
+    souls += soulGain;
+    textEl.textContent = `${selectedKing.name} crushed the ${enemy.name} in glorious combat. The void trembles.`;
+    rewardEl.textContent = `+ ${soulGain} Soul Essence harvested`;
+    addLog(`<span class="log-highlight">${selectedKing.name}</span> defeated ${enemy.name} · +${soulGain} souls`);
+  } else {
+    souls += soulGain;
+    textEl.textContent = `The ${enemy.name} overwhelmed ${selectedKing.name}. Even kings can fall.`;
+    rewardEl.textContent = soulGain > 0 ? `+ ${soulGain} Soul Essence recovered in retreat` : '';
+    addLog(`${selectedKing.name} was defeated by <span class="log-highlight">${enemy.name}</span>`);
+  }
+
+  updateStats();
+  document.getElementById('btn-ritual').disabled = souls < 50;
+}
+
+function doRitual() {
+  if (!selectedKing || !selectedKing.owned || souls < 50) return;
+  souls -= 50;
+  selectedKing.power = Math.min(100, selectedKing.power + Math.floor(Math.random() * 8 + 3));
+
+  const resultEl = document.getElementById('battle-result');
+  resultEl.className = 'battle-result show result-win';
+  document.getElementById('result-title').textContent = 'RITUAL COMPLETE';
+  document.getElementById('result-text').textContent = `50 souls sacrificed. ${selectedKing.name} grows stronger in the dark.`;
+  document.getElementById('result-reward').textContent = `Power increased to ${selectedKing.power}`;
+
+  addLog(`Soul Ritual performed on <span class="log-highlight">${selectedKing.name}</span> · Power now ${selectedKing.power}`);
+  updateStats();
+
+  // Refresh power display
+  document.getElementById('btn-ritual').disabled = souls < 50;
+  renderGrid('nft-grid', KINGS);
+}
+
+// ===== MARKET BUY =====
+function buyKing(id) {
+  const k = KINGS.find(k => k.id === id);
+  if (!k || k.owned || souls < k.price) return;
+  souls -= k.price;
+  k.owned = true;
+  addLog(`Acquired <span class="log-highlight">${k.name}</span> from the Dark Market`);
+  updateStats();
+  renderGrid('nft-grid', KINGS);
+  renderMarket();
+  selectKing(id);
+}
+
+// ===== STATS =====
+function updateStats() {
+  const owned = KINGS.filter(k => k.owned).length;
+  document.getElementById('stat-collected').textContent = `${owned} / 12`;
+  document.getElementById('stat-souls').textContent = `⬡ ${souls}`;
+  document.getElementById('stat-wins').textContent = wins;
+
+  const rank = [...ranks].reverse().find(r => wins >= r.min) || ranks[0];
+  document.getElementById('stat-rank').textContent = rank.label;
+}
+
+// ===== TABS =====
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['collection', 'market', 'lore'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  if (tab === 'market') renderMarket();
+}
+
+// ===== LOG =====
+function addLog(msg) {
+  logCount++;
+  const now = new Date();
+  const ts = now.getMinutes().toString().padStart(2,'0') + ':' + now.getSeconds().toString().padStart(2,'0');
+  const log = document.getElementById('log-entries');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = `<span class="log-ts">${ts}</span>${msg}`;
+  log.insertBefore(entry, log.firstChild);
+}
+
+// ===== INIT =====
+spawnParticles();
+renderGrid('nft-grid', KINGS);
+updateStats();
+addLog('The Void stirs. Collect. Battle. Dominate.');
+
+// Patch market buy buttons after render
+const origRenderMarket = renderMarket;
+function renderMarketPatched() {
+  const grid = document.getElementById('market-grid');
+  grid.innerHTML = '';
+  KINGS.filter(k => !k.owned && !k.locked && k.price).forEach(k => {
+    const card = document.createElement('div');
+    card.className = `nft-card ${k.rarity}`;
+    const canAfford = souls >= k.price;
+    card.innerHTML = `
+      <div class="nft-art">${k.emoji}</div>
+      <div class="nft-info">
+        <div class="nft-name">${k.name}</div>
+        <div class="nft-rarity rarity-${k.rarity}">${k.rarity.toUpperCase()}</div>
+        <div class="nft-power">
+          <span class="power-val">${k.power}</span>
+          <span class="lock-icon">⬡${k.price}</span>
+        </div>
+        <button class="battle-btn" style="margin-top:8px;padding:8px;font-size:9px;${!canAfford?'opacity:0.4;cursor:not-allowed':''}" 
+          onclick="buyKing(${k.id})" ${!canAfford?'disabled':''}>
+          ${canAfford ? 'ACQUIRE' : 'NEED MORE SOULS'}
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+// Override
+window.renderMarket = renderMarketPatched;
+</script>
+</body>
+</html>
